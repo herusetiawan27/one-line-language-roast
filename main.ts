@@ -11,6 +11,12 @@
 // The roast therefore names the language outright, names the exact
 // quirk a working JavaScript developer recognises on sight, and packs
 // the punch — "pretending that was the plan" — into the last few words.
+//
+// Before writing anything, the program self-checks the line against
+// the bounty's shape rules (one line, within the cap, clean whitespace,
+// full-stopped, no stray control characters, and the roasted language
+// named), so a malformed entry fails loudly here instead of silently
+// at the gate.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -38,6 +44,9 @@ function check(line: string): void {
   }
   if (line.includes("  ")) {
     throw new Error("roast contains a double space");
+  }
+  if (line.includes("\t")) {
+    throw new Error("roast contains a tab character");
   }
   // The judge weighs a roast whose language is clear from the words alone.
   if (!line.includes("JavaScript")) {
